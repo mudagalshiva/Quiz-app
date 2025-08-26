@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Java Quiz App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+  <meta name="description" content="Core Java Quiz App - Medium and Difficult MCQs with interactive feedback">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <main class="container">
+    <!-- Start Screen -->
+    <section id="screen-start" class="panel active" aria-labelledby="heading-start">
+      <header class="panel-header">
+        <h1 id="heading-start">Core Java Quiz</h1>
+        <p class="lead">Sharpen your Core Java skills with 10 curated questions.</p>
+      </header>
+      <form id="form-user" novalidate>
+        <div class="field">
+          <label for="input-name">Student Name</label>
+          <input id="input-name" type="text" placeholder="Your full name" required>
+          <small id="error-name" class="error" aria-live="polite"></small>
+        </div>
+        <div class="field">
+          <label for="input-email">Email</label>
+          <input id="input-email" type="email" placeholder="you@example.com" required>
+          <small id="error-email" class="error" aria-live="polite"></small>
+        </div>
+        <button id="btn-start" class="btn btn-primary" type="submit">Start Quiz</button>
+      </form>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="panel" aria-live="polite">
+      <div class="panel-header quiz-header">
+        <div class="chip" id="chip-user">Welcome</div>
+        <div class="progress-wrap">
+          <div id="text-progress" class="text-progress">Question 1 of 10</div>
+          <div class="bar"><div id="bar-fill" class="bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="question-wrap fade" id="question-wrap">
+        <div id="text-question" class="question">Question goes here</div>
+        <ul id="list-options" class="options"></ul>
+      </div>
+      <div class="actions">
+        <button id="btn-next" class="btn" type="button">Next</button>
+        <button id="btn-submit" class="btn btn-primary" type="button">Submit</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="panel" aria-labelledby="heading-result">
+      <header class="panel-header">
+        <h2 id="heading-result">Your Result</h2>
+      </header>
+      <p id="summary" class="summary"></p>
+      <div id="pill-score" class="pill-score">0 / 10</div>
+      <p id="summary-email" class="summary-email"></p>
+      <p class="thanks">This quiz app was created by <strong>Shiva Kumar</strong>.</p>
+      <div class="actions">
+        <button id="btn-restart" class="btn" type="button">Restart Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title" class="modal-title">Feedback</h3>
+      <p id="modal-msg" class="modal-msg"></p>
+      <button id="modal-ok" class="btn btn-primary" type="button">OK</button>
+    </div>
+  </div>
+
+  <footer class="footer">© <span id="year"></span> Core Java Quiz</footer>
+</body>
+</html>
+
+
